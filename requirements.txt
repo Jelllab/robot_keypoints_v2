@@ -1,0 +1,13 @@
+# Core dependencies
+pyroki>=0.1.0
+viser>=0.2.0
+yourdfpy>=0.0.53
+numpy>=1.24.0
+scipy>=1.10.0
+jax>=0.4.0
+jaxlib>=0.4.0
+jaxlie>=1.3.0
+
+# Optional but recommended
+matplotlib>=3.7.0
+

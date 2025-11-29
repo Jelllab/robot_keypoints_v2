@@ -1,0 +1,102 @@
+{
+  "duration": 4.0,
+  "interpolation_method": "linear",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "joints": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 0.8,
+        "FL_calf_joint": -1.5,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 0.8,
+        "FR_calf_joint": -1.5,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": 1.0,
+        "RL_calf_joint": -1.5,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": 1.0,
+        "RR_calf_joint": -1.5
+      },
+      "base_pos": [0.0, 0.0, 0.3],
+      "base_wxyz": [1.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "time": 1.0,
+      "joints": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 0.6,
+        "FL_calf_joint": -1.2,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 1.0,
+        "FR_calf_joint": -1.8,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": 1.0,
+        "RL_calf_joint": -1.8,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": 0.8,
+        "RR_calf_joint": -1.5
+      },
+      "base_pos": [0.0, 0.0, 0.28],
+      "base_wxyz": [1.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "time": 2.0,
+      "joints": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 0.8,
+        "FL_calf_joint": -1.5,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 0.8,
+        "FR_calf_joint": -1.5,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": 1.0,
+        "RL_calf_joint": -1.5,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": 1.0,
+        "RR_calf_joint": -1.5
+      },
+      "base_pos": [0.0, 0.0, 0.3],
+      "base_wxyz": [1.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "time": 3.0,
+      "joints": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 1.0,
+        "FL_calf_joint": -1.8,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 0.6,
+        "FR_calf_joint": -1.2,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": 0.8,
+        "RL_calf_joint": -1.5,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": 1.0,
+        "RR_calf_joint": -1.8
+      },
+      "base_pos": [0.0, 0.0, 0.28],
+      "base_wxyz": [1.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "time": 4.0,
+      "joints": {
+        "FL_hip_joint": 0.0,
+        "FL_thigh_joint": 0.8,
+        "FL_calf_joint": -1.5,
+        "FR_hip_joint": 0.0,
+        "FR_thigh_joint": 0.8,
+        "FR_calf_joint": -1.5,
+        "RL_hip_joint": 0.0,
+        "RL_thigh_joint": 1.0,
+        "RL_calf_joint": -1.5,
+        "RR_hip_joint": 0.0,
+        "RR_thigh_joint": 1.0,
+        "RR_calf_joint": -1.5
+      },
+      "base_pos": [0.0, 0.0, 0.3],
+      "base_wxyz": [1.0, 0.0, 0.0, 0.0]
+    }
+  ]
+}
+
