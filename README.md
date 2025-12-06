@@ -55,7 +55,10 @@
 git clone https://github.com/Jelllab/go2_pyroki_keyframe.git
 cd go2_pyroki_keyframe
 
-# 安装依赖
+# 安装 pyroki（从 GitHub）
+pip install git+https://github.com/chungmin99/pyroki.git
+
+# 安装其他依赖
 pip install -r requirements.txt
 ```
 
@@ -221,7 +224,10 @@ A **Go2 Quadruped Robot Keyframe Animation System** built on top of [PyRoki](htt
 git clone https://github.com/Jelllab/go2_pyroki_keyframe.git
 cd go2_pyroki_keyframe
 
-# Install dependencies
+# Install pyroki (from GitHub)
+pip install git+https://github.com/chungmin99/pyroki.git
+
+# Install other dependencies
 pip install -r requirements.txt
 ```
 
