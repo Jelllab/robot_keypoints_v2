@@ -55,6 +55,10 @@
 git clone https://github.com/Jelllab/go2_pyroki_keyframe.git
 cd go2_pyroki_keyframe
 
+# 创建并激活 conda 环境（推荐）
+conda create -n go2_pyroki python=3.10 -y
+conda activate go2_pyroki
+
 # 安装 pyroki（从 GitHub）
 pip install git+https://github.com/chungmin99/pyroki.git
 
@@ -63,6 +67,11 @@ pip install -r requirements.txt
 ```
 
 #### 2. 运行程序
+
+**注意**：每次使用前请先激活 conda 环境：
+```bash
+conda activate go2_pyroki
+```
 
 ##### 选项 A：完整动画编辑器（推荐）
 ```bash
@@ -224,6 +233,10 @@ A **Go2 Quadruped Robot Keyframe Animation System** built on top of [PyRoki](htt
 git clone https://github.com/Jelllab/go2_pyroki_keyframe.git
 cd go2_pyroki_keyframe
 
+# Create and activate conda environment (recommended)
+conda create -n go2_pyroki python=3.10 -y
+conda activate go2_pyroki
+
 # Install pyroki (from GitHub)
 pip install git+https://github.com/chungmin99/pyroki.git
 
@@ -232,6 +245,11 @@ pip install -r requirements.txt
 ```
 
 #### 2. Run the Program
+
+**Note**: Always activate the conda environment before use:
+```bash
+conda activate go2_pyroki
+```
 
 ##### Option A: Full Animation Editor (Recommended)
 ```bash
