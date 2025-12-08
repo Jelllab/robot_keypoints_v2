@@ -96,34 +96,33 @@ python examples/go2_foot_ik.py
 
 #### 1. 启动在线服务器
 
-```bash
-# 激活环境
-conda activate go2_pyroki
+需要打开 **两个终端**：
 
-# 启动服务器（支持多用户）
+**终端 1：启动服务器**
+```bash
+conda activate go2_pyroki
 ./start_server.sh
-# 或
-python -m server.app
 ```
 
-服务启动后会显示：
-- **Web 登录页**: `http://0.0.0.0:8081`
-- **3D 编辑器**: `http://0.0.0.0:8080`
-- **管理后台**: `http://0.0.0.0:8081/admin`
-
-#### 2. 配置外网访问（内网穿透）
-
+**终端 2：启动内网穿透**
 ```bash
-# 首次使用需要配置 ngrok（免费）
-# 1. 访问 https://dashboard.ngrok.com/signup 注册
-# 2. 获取 authtoken 并配置：
-~/bin/ngrok config add-authtoken <your-token>
-
-# 启动内网穿透
 ./start_tunnel.sh
 ```
 
-启动后会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
+服务启动后会显示：
+- **3D 编辑器**: `http://0.0.0.0:8080`
+- **管理后台**: `http://localhost:8081/admin`（仅本机）
+
+#### 2. 首次配置 ngrok（内网穿透）
+
+```bash
+# 1. 访问 https://dashboard.ngrok.com/signup 注册账号（免费）
+# 2. 登录后获取 authtoken: https://dashboard.ngrok.com/get-started/your-authtoken
+# 3. 配置 authtoken：
+~/bin/ngrok config add-authtoken <your-token>
+```
+
+配置完成后运行 `./start_tunnel.sh`，会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
 
 #### 3. 默认密码
 
@@ -347,34 +346,33 @@ To let others access the animation editor, deploy the online platform version:
 
 #### 1. Start Online Server
 
-```bash
-# Activate environment
-conda activate go2_pyroki
+Open **two terminals**:
 
-# Start server (multi-user support)
+**Terminal 1: Start Server**
+```bash
+conda activate go2_pyroki
 ./start_server.sh
-# or
-python -m server.app
 ```
 
-After starting, you'll see:
-- **Web Login**: `http://0.0.0.0:8081`
-- **3D Editor**: `http://0.0.0.0:8080`
-- **Admin Panel**: `http://0.0.0.0:8081/admin`
-
-#### 2. External Access (Tunneling)
-
+**Terminal 2: Start Tunnel**
 ```bash
-# First-time setup: configure ngrok (free)
-# 1. Register at https://dashboard.ngrok.com/signup
-# 2. Get authtoken and configure:
-~/bin/ngrok config add-authtoken <your-token>
-
-# Start tunnel
 ./start_tunnel.sh
 ```
 
-You'll get a public URL (e.g., `https://xxx.ngrok-free.app`) to share with others.
+After starting, you'll see:
+- **3D Editor**: `http://0.0.0.0:8080`
+- **Admin Panel**: `http://localhost:8081/admin` (local only)
+
+#### 2. First-time ngrok Setup (Tunneling)
+
+```bash
+# 1. Register at https://dashboard.ngrok.com/signup (free)
+# 2. Get authtoken: https://dashboard.ngrok.com/get-started/your-authtoken
+# 3. Configure authtoken:
+~/bin/ngrok config add-authtoken <your-token>
+```
+
+After configuration, run `./start_tunnel.sh` to get a public URL (e.g., `https://xxx.ngrok-free.app`) to share with others.
 
 #### 3. Default Passwords
 
