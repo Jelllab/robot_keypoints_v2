@@ -26,8 +26,10 @@
 
 #### 🎮 双模式交互控制
 1. **基座控制模式**
-   - 拖动白色控制器移动整个机器人
-   - 保持姿态，适合设置全局位置
+   - 拖动白色控制器移动/旋转机身
+   - 足端世界坐标保持不变（作为锚点）
+   - 通过 IK 自动求解关节角度，腿部自动适应
+   - 适合调整机身高度、俯仰、侧倾等姿态
 
 2. **足部 IK 控制模式**
    - 拖动彩色足部控制器（FL/FR/RL/RR）
@@ -204,8 +206,10 @@ A **Go2 Quadruped Robot Keyframe Animation System** built on top of [PyRoki](htt
 
 #### 🎮 Dual-Mode Interactive Control
 1. **Base Control Mode**
-   - Drag white gizmo to move entire robot
-   - Maintain pose, ideal for global positioning
+   - Drag white gizmo to move/rotate robot body
+   - Foot world positions stay fixed (as anchor points)
+   - IK automatically solves joint angles, legs adapt accordingly
+   - Ideal for adjusting body height, pitch, roll, etc.
 
 2. **Foot IK Control Mode**
    - Drag colored foot controllers (FL/FR/RL/RR)

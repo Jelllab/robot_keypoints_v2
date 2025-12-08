@@ -92,8 +92,9 @@ def main():
         ### 控制模式说明：
         
         **模式1 - 基座控制** (移动大的白色控制器):
-        - 整体移动/旋转机器人，保持当前姿态
-        - **不进行IK计算**，足部控制器会自动跟随
+        - 移动/旋转机身，**足端世界坐标保持不变**
+        - 通过IK自动求解关节角度，腿部自动适应
+        - 适合调整机身高度、俯仰、侧倾等
         
         **模式2 - 足部控制** (移动小的彩色控制器):
         - 基座位置固定不动
@@ -142,36 +143,46 @@ def main():
         
         # Two modes: base control or foot control
         if base_moved:
-            # Base control mode: Transform the whole robot without IK
-            # Keep the joint configuration unchanged, just move the base frame
+            # Base control mode: Move base while keeping foot world positions fixed
+            # Use IK to solve joint angles that maintain foot positions
             base_frame.position = curr_base_pos
             base_frame.wxyz = curr_base_wxyz
             
-            # Update foot gizmos to follow the robot (no IK, just FK)
-            fk_result = robot.forward_kinematics(cfg)
-            foot_indices = [robot.links.names.index(name) for name in target_link_names]
+            # Keep foot world positions unchanged (use previous positions as constraints)
+            foot_world_positions = prev_foot_positions.copy()
             
-            # Create base transform
+            # Transform foot world positions to new base frame for IK
             base_transform = jaxlie.SE3.from_rotation_and_translation(
                 jaxlie.SO3(curr_base_wxyz), curr_base_pos
             )
+            base_transform_inv = base_transform.inverse()
             
-            # Update each foot gizmo to follow the robot body
-            for i, foot_idx in enumerate(foot_indices):
-                foot_pose_local = jaxlie.SE3(fk_result[foot_idx])
-                foot_pose_world = base_transform @ foot_pose_local
-                ik_targets[i].position = tuple(foot_pose_world.translation())
+            # Convert world positions to base-relative positions
+            target_positions_base = np.array([
+                base_transform_inv @ jaxlie.SE3.from_rotation_and_translation(
+                    jaxlie.SO3.identity(), pos
+                ).translation()
+                for pos in foot_world_positions
+            ])
             
-            # Update tracking variables
-            prev_base_pos = curr_base_pos.copy()
-            prev_base_wxyz = curr_base_wxyz.copy()
-            prev_foot_positions = np.array([target.position for target in ik_targets])
+            # Solve IK with base-relative positions
+            cfg = pks.solve_ik_multiple_positions_only(
+                robot=robot,
+                target_link_names=target_link_names,
+                target_positions=target_positions_base,
+            )
             
-            # Update visualizer with current configuration (no IK)
+            # Update timing handle
+            elapsed_time = time.time() - start_time
+            timing_handle.value = 0.99 * timing_handle.value + 0.01 * (elapsed_time * 1000)
+            
+            # Update visualizer
             urdf_vis.update_cfg(cfg)
             
-            # No IK timing in this mode
-            timing_handle.value = 0.0
+            # Update base tracking variables (foot positions stay unchanged)
+            prev_base_pos = curr_base_pos.copy()
+            prev_base_wxyz = curr_base_wxyz.copy()
+            # Note: prev_foot_positions stays the same since foot world positions are fixed
             
         elif feet_moved:
             # Foot control mode: Base is fixed, solve IK for feet

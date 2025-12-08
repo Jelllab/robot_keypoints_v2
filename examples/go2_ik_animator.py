@@ -433,11 +433,12 @@ class Go2IKAnimator:
                 ### 控制模式说明：
                 
                 **模式1 - 基座控制** (大白色控制器):
-                - 整体移动/旋转机器人
-                - 不进行IK，足部跟随
+                - 移动/旋转机身，足端世界坐标保持不变
+                - 通过IK自动求解关节角度
+                - 适合调整机身高度/姿态，腿部自动适应
                 
                 **模式2 - 足部控制** (小彩色控制器):
-                - 基座固定
+                - 基座固定，直接控制足端位置
                 - IK求解关节角度
                 
                 **模式3 - 播放模式**:
@@ -659,26 +660,45 @@ class Go2IKAnimator:
             curr_foot_positions = np.array([t.position for t in self.ik_targets])
             feet_moved = not np.allclose(curr_foot_positions, self.prev_foot_positions, atol=1e-4)
             
-            # 基座控制模式
+            # 基座控制模式（新行为：保持足端世界坐标不变，通过IK求解关节角度）
             if base_moved:
+                start_ik = time.time()
+                
+                # 更新机身可视化位置
                 self.base_frame.position = curr_base_pos
                 self.base_frame.wxyz = curr_base_wxyz
                 
-                # FK 更新足部位置
-                fk_result = self.robot.forward_kinematics(self.cfg)
-                foot_indices = [self.robot.links.names.index(name) for name in self.target_link_names]
-                base_transform = jaxlie.SE3.from_rotation_and_translation(jaxlie.SO3(curr_base_wxyz), curr_base_pos)
+                # 获取当前足端的世界坐标（保持不变作为约束）
+                foot_world_positions = self.prev_foot_positions.copy()
                 
-                for i, foot_idx in enumerate(foot_indices):
-                    foot_pose_local = jaxlie.SE3(fk_result[foot_idx])
-                    foot_pose_world = base_transform @ foot_pose_local
-                    self.ik_targets[i].position = tuple(foot_pose_world.translation())
+                # 将足端世界坐标转换到新的机身坐标系下
+                base_transform = jaxlie.SE3.from_rotation_and_translation(jaxlie.SO3(curr_base_wxyz), curr_base_pos)
+                base_transform_inv = base_transform.inverse()
+                
+                target_positions_base = np.array([
+                    base_transform_inv @ jaxlie.SE3.from_rotation_and_translation(
+                        jaxlie.SO3.identity(), pos
+                    ).translation()
+                    for pos in foot_world_positions
+                ])
+                
+                # 用IK求解新的关节角度，使机身移动后的姿态与足端原有位置兼容
+                self.cfg = pks.solve_ik_multiple_positions_only(
+                    robot=self.robot,
+                    target_link_names=self.target_link_names,
+                    target_positions=target_positions_base
+                )
+                
+                elapsed_ik = (time.time() - start_ik) * 1000
+                self.gui_elements["timing_display"].value = elapsed_ik
+                
+                # 注意：足端gizmo位置保持不变！（不更新 self.ik_targets[i].position）
+                # prev_foot_positions 也保持不变，因为足端世界坐标没有改变
                 
                 self.prev_base_pos = curr_base_pos.copy()
                 self.prev_base_wxyz = curr_base_wxyz.copy()
-                self.prev_foot_positions = np.array([t.position for t in self.ik_targets])
                 self.urdf_vis.update_cfg(self.cfg)
-                self.gui_elements["timing_display"].value = 0.0
+                self._sync_joint_sliders()
             
             # 足部控制模式（IK）
             elif feet_moved and self.gui_state["ik_enabled"]:
