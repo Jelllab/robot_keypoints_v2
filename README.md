@@ -94,26 +94,7 @@ python examples/go2_foot_ik.py
 
 如果您希望让其他人也能访问动画编辑器，可以部署在线平台版本：
 
-#### 1. 启动在线服务器
-
-需要打开 **两个终端**：
-
-**终端 1：启动服务器**
-```bash
-conda activate go2_pyroki
-./start_server.sh
-```
-
-**终端 2：启动内网穿透**
-```bash
-./start_tunnel.sh
-```
-
-服务启动后会显示：
-- **3D 编辑器**: `http://0.0.0.0:8080`
-- **管理后台**: `http://localhost:8081/admin`（仅本机）
-
-#### 2. 首次配置 ngrok（内网穿透）
+#### 1. 首次配置 ngrok（内网穿透）
 
 ```bash
 # 1. 访问 https://dashboard.ngrok.com/signup 注册账号（免费）
@@ -122,7 +103,39 @@ conda activate go2_pyroki
 ~/bin/ngrok config add-authtoken <your-token>
 ```
 
-配置完成后运行 `./start_tunnel.sh`，会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
+#### 2. 启动服务（后台运行）
+
+**启动服务器：**
+```bash
+cd /home/ubuntu/Documents/codes/go2_pyroki_keyframe
+conda activate go2_pyroki
+nohup python -m server.app > /tmp/server.log 2>&1 &
+```
+
+**启动隧道并获取公网地址：**
+```bash
+setsid ~/bin/ngrok http 8080 &>/dev/null &
+sleep 5
+curl -s http://localhost:4040/api/tunnels | python3 -c "import sys, json; data = json.load(sys.stdin); [print(t.get('public_url')) for t in data.get('tunnels', [])]"
+```
+
+**一键启动（复制整行）：**
+```bash
+cd /home/ubuntu/Documents/codes/go2_pyroki_keyframe && conda activate go2_pyroki && nohup python -m server.app > /tmp/server.log 2>&1 & sleep 3 && setsid ~/bin/ngrok http 8080 &>/dev/null & sleep 5 && curl -s http://localhost:4040/api/tunnels | python3 -c "import sys, json; data = json.load(sys.stdin); [print(t.get('public_url')) for t in data.get('tunnels', [])]"
+```
+
+#### 3. 停止服务
+
+```bash
+pkill -f "python -m server.app" && pkill -f ngrok
+```
+
+#### 4. 访问地址
+
+启动后会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
+
+- **本机编辑器**: `http://localhost:8080`
+- **管理后台**: `http://localhost:8081/admin`（仅本机）
 
 #### 3. 默认密码
 
@@ -344,26 +357,7 @@ Visit `http://localhost:8080` and start creating animations!
 
 To let others access the animation editor, deploy the online platform version:
 
-#### 1. Start Online Server
-
-Open **two terminals**:
-
-**Terminal 1: Start Server**
-```bash
-conda activate go2_pyroki
-./start_server.sh
-```
-
-**Terminal 2: Start Tunnel**
-```bash
-./start_tunnel.sh
-```
-
-After starting, you'll see:
-- **3D Editor**: `http://0.0.0.0:8080`
-- **Admin Panel**: `http://localhost:8081/admin` (local only)
-
-#### 2. First-time ngrok Setup (Tunneling)
+#### 1. First-time ngrok Setup (Tunneling)
 
 ```bash
 # 1. Register at https://dashboard.ngrok.com/signup (free)
@@ -372,7 +366,39 @@ After starting, you'll see:
 ~/bin/ngrok config add-authtoken <your-token>
 ```
 
-After configuration, run `./start_tunnel.sh` to get a public URL (e.g., `https://xxx.ngrok-free.app`) to share with others.
+#### 2. Start Services (Background)
+
+**Start Server:**
+```bash
+cd /home/ubuntu/Documents/codes/go2_pyroki_keyframe
+conda activate go2_pyroki
+nohup python -m server.app > /tmp/server.log 2>&1 &
+```
+
+**Start Tunnel and Get Public URL:**
+```bash
+setsid ~/bin/ngrok http 8080 &>/dev/null &
+sleep 5
+curl -s http://localhost:4040/api/tunnels | python3 -c "import sys, json; data = json.load(sys.stdin); [print(t.get('public_url')) for t in data.get('tunnels', [])]"
+```
+
+**One-liner (copy entire line):**
+```bash
+cd /home/ubuntu/Documents/codes/go2_pyroki_keyframe && conda activate go2_pyroki && nohup python -m server.app > /tmp/server.log 2>&1 & sleep 3 && setsid ~/bin/ngrok http 8080 &>/dev/null & sleep 5 && curl -s http://localhost:4040/api/tunnels | python3 -c "import sys, json; data = json.load(sys.stdin); [print(t.get('public_url')) for t in data.get('tunnels', [])]"
+```
+
+#### 3. Stop Services
+
+```bash
+pkill -f "python -m server.app" && pkill -f ngrok
+```
+
+#### 4. Access URLs
+
+After starting, you'll get a public URL (e.g., `https://xxx.ngrok-free.app`) to share with others.
+
+- **Local Editor**: `http://localhost:8080`
+- **Admin Panel**: `http://localhost:8081/admin` (local only)
 
 #### 3. Default Passwords
 
