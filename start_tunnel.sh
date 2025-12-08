@@ -15,7 +15,7 @@ if [ ! -f "$NGROK_PATH" ]; then
 fi
 
 # 检查是否已配置 authtoken
-if ! $NGROK_PATH config check 2>/dev/null | grep -q "valid"; then
+if ! $NGROK_PATH config check 2>/dev/null | grep -qi "valid"; then
     echo ""
     echo "⚠️  首次使用需要配置 ngrok authtoken"
     echo ""
