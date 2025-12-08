@@ -88,6 +88,66 @@ python examples/go2_foot_ik.py
 #### 3. 打开浏览器
 访问 `http://localhost:8080`，开始创作你的动画！
 
+---
+
+### 🌐 在线平台部署（多用户协作）
+
+如果您希望让其他人也能访问动画编辑器，可以部署在线平台版本：
+
+#### 1. 启动在线服务器
+
+```bash
+# 激活环境
+conda activate go2_pyroki
+
+# 启动服务器（支持多用户）
+./start_server.sh
+# 或
+python -m server.app
+```
+
+服务启动后会显示：
+- **Web 登录页**: `http://0.0.0.0:8081`
+- **3D 编辑器**: `http://0.0.0.0:8080`
+- **管理后台**: `http://0.0.0.0:8081/admin`
+
+#### 2. 配置外网访问（内网穿透）
+
+```bash
+# 首次使用需要配置 ngrok（免费）
+# 1. 访问 https://dashboard.ngrok.com/signup 注册
+# 2. 获取 authtoken 并配置：
+~/bin/ngrok config add-authtoken <your-token>
+
+# 启动内网穿透
+./start_tunnel.sh
+```
+
+启动后会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
+
+#### 3. 默认密码
+
+| 类型 | 密码 | 环境变量 |
+|-----|------|---------|
+| 用户访问 | `go2animation2024` | `GO2_ACCESS_PASSWORD` |
+| 管理员 | `admin2024` | `GO2_ADMIN_PASSWORD` |
+
+修改密码：
+```bash
+export GO2_ACCESS_PASSWORD="your-password"
+export GO2_ADMIN_PASSWORD="your-admin-password"
+```
+
+#### 4. 管理上传的动画
+
+- 管理后台：`http://localhost:8081/admin`
+- 动画存储目录：`data/go2_animations/`
+- 按用户名分类存储
+
+详细部署文档请参考：[部署指南](docs/DEPLOYMENT.md)
+
+---
+
 ### 📚 使用教程
 
 #### ⭐ 推荐工作流程
@@ -163,14 +223,25 @@ python examples/go2_foot_ik.py
 ```
 go2_pyroki_keyframe/
 ├── examples/
-│   ├── go2_ik_animator.py          # 主程序：完整动画编辑器
-│   ├── go2_foot_ik.py               # 基础程序：IK 控制
-│   ├── go2_animation_example.json   # 示例动画 1
-│   ├── go2_animation_test_01.json   # 示例动画 2
+│   ├── go2_ik_animator.py           # 本地版动画编辑器
+│   ├── go2_ik_animator_online.py    # 在线版动画编辑器（多用户）
+│   ├── go2_foot_ik.py               # 基础 IK 控制
 │   └── pyroki_snippets/             # IK 求解辅助函数
+├── server/                          # 在线平台服务器
+│   ├── app.py                       # 主服务器入口
+│   ├── config.py                    # 配置文件
+│   ├── auth.py                      # 用户认证
+│   ├── upload_handler.py            # 上传处理
+│   └── templates/                   # Web 页面模板
+├── data/
+│   └── go2_animations/              # 用户上传的动画存储
 ├── assets/
 │   └── go2_description/             # Go2 URDF 模型和网格
-├── docs/                            # 详细文档
+├── docs/
+│   ├── DEPLOYMENT.md                # 部署指南
+│   └── ...                          # 其他文档
+├── start_server.sh                  # 服务器启动脚本
+├── start_tunnel.sh                  # 内网穿透启动脚本
 ├── requirements.txt                 # Python 依赖
 └── README.md                        # 本文件
 ```
@@ -268,6 +339,60 @@ python examples/go2_foot_ik.py
 #### 3. Open Browser
 Visit `http://localhost:8080` and start creating animations!
 
+---
+
+### 🌐 Online Platform Deployment (Multi-user Collaboration)
+
+To let others access the animation editor, deploy the online platform version:
+
+#### 1. Start Online Server
+
+```bash
+# Activate environment
+conda activate go2_pyroki
+
+# Start server (multi-user support)
+./start_server.sh
+# or
+python -m server.app
+```
+
+After starting, you'll see:
+- **Web Login**: `http://0.0.0.0:8081`
+- **3D Editor**: `http://0.0.0.0:8080`
+- **Admin Panel**: `http://0.0.0.0:8081/admin`
+
+#### 2. External Access (Tunneling)
+
+```bash
+# First-time setup: configure ngrok (free)
+# 1. Register at https://dashboard.ngrok.com/signup
+# 2. Get authtoken and configure:
+~/bin/ngrok config add-authtoken <your-token>
+
+# Start tunnel
+./start_tunnel.sh
+```
+
+You'll get a public URL (e.g., `https://xxx.ngrok-free.app`) to share with others.
+
+#### 3. Default Passwords
+
+| Type | Password | Environment Variable |
+|-----|----------|---------------------|
+| User Access | `go2animation2024` | `GO2_ACCESS_PASSWORD` |
+| Admin | `admin2024` | `GO2_ADMIN_PASSWORD` |
+
+#### 4. Manage Uploaded Animations
+
+- Admin panel: `http://localhost:8081/admin`
+- Storage directory: `data/go2_animations/`
+- Organized by username
+
+See [Deployment Guide](docs/DEPLOYMENT.md) for details.
+
+---
+
 ### 📚 Usage Guide
 
 #### ⭐ Recommended Workflow
@@ -348,5 +473,12 @@ MIT License
 
 ---
 
-**Version**: 1.0.0 | **Date**: 2025-11-29
+**Version**: 2.0.0 | **Date**: 2025-12-08
+
+**v2.0.0 更新**：
+- ✨ 新增在线平台支持（多用户协作）
+- ✨ 新增动画上传功能
+- ✨ 新增管理后台
+- ✨ 新增内网穿透支持
+- 🔧 基座控制模式改进：移动机身时足端保持固定
 

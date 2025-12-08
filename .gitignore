@@ -38,3 +38,13 @@ Thumbs.db
 *.json.backup
 *.log
 
+# Data directory (user uploads)
+data/go2_animations/*
+!data/go2_animations/.gitkeep
+
+# Server logs
+server/server.log
+
+# Python cache
+__pycache__/
+*.pyc
