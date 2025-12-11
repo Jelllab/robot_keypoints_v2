@@ -114,25 +114,35 @@ def save_animation(
             f.write(json_str)
         
         # Generate NPZ trajectory file
+        logger.info(f"开始生成NPZ轨迹文件...")
         try:
             npz_filename = f"{timestamp}_{safe_name}_50hz.npz"
             npz_filepath = user_dir / npz_filename
+            logger.info(f"NPZ文件路径: {npz_filepath}")
             
             # 只保存动画数据到临时JSON文件用于NPZ生成
             temp_json_path = user_dir / f"temp_{timestamp}_{safe_name}.json"
+            logger.info(f"临时JSON文件路径: {temp_json_path}")
+            
             with open(temp_json_path, 'w', encoding='utf-8') as f:
                 json.dump(animation_data, f, indent=2)
+            logger.info(f"临时JSON文件已保存")
             
             # 生成NPZ文件
+            logger.info(f"调用NPZ生成器...")
             generate_npz_from_json(str(temp_json_path), str(npz_filepath))
+            logger.info(f"NPZ生成器调用完成")
             
             # 删除临时文件
             temp_json_path.unlink()
+            logger.info(f"临时文件已删除")
             
-            logger.info(f"成功生成NPZ轨迹文件: {npz_filepath}")
+            logger.info(f"✅ 成功生成NPZ轨迹文件: {npz_filepath}")
             
         except Exception as e:
-            logger.warning(f"生成NPZ文件失败 (JSON保存成功): {e}")
+            logger.error(f"❌ 生成NPZ文件失败 (JSON保存成功): {e}")
+            import traceback
+            logger.error(f"详细错误信息: {traceback.format_exc()}")
             # NPZ生成失败不影响JSON保存的成功
         
         return True, f"Animation saved successfully", str(filepath)
