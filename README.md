@@ -132,7 +132,7 @@ pkill -f "python -m server.app" && pkill -f ngrok
 
 #### 4. 访问地址
 
-启动后会显示公网地址（如 `https://xxx.ngrok-free.app`），把这个地址发给其他人即可访问。
+启动后会显示公网地址（如 `https://felton-lamiaceous-sloane.ngrok-free.dev/`），把这个地址发给其他人即可访问。
 
 - **本机编辑器**: `http://localhost:8080`
 - **管理后台**: `http://localhost:8081/admin`（仅本机）
@@ -189,6 +189,8 @@ export GO2_ADMIN_PASSWORD="your-admin-password"
 
 ### 📦 输出格式
 
+#### JSON动画文件（稀疏关键帧）
+
 动画保存为 JSON 格式，包含完整的关键帧数据：
 
 ```json
@@ -208,6 +210,21 @@ export GO2_ADMIN_PASSWORD="your-admin-password"
       "base_wxyz": [1.0, 0.0, 0.0, 0.0]
     }
   ]
+}
+```
+
+#### NPZ轨迹文件（50Hz密集采样）
+
+**自动生成**：保存JSON时自动生成对应的NPZ轨迹文件，包含：
+
+```python
+# NPZ文件内容
+{
+  'time': (T,),           # 时间序列 [0.00, 0.02, 0.04, ...]
+  'joint_names': (12,),   # 关节名称列表
+  'q': (T, 12),          # 关节角度轨迹
+  'base_pos': (T, 3),    # 基座位置轨迹 [x, y, z]
+  'base_quat': (T, 4)    # 基座四元数轨迹 [w, x, y, z]
 }
 ```
 
@@ -244,6 +261,7 @@ go2_pyroki_keyframe/
 │   ├── config.py                    # 配置文件
 │   ├── auth.py                      # 用户认证
 │   ├── upload_handler.py            # 上传处理
+│   ├── npz_generator.py             # NPZ轨迹生成器 (50Hz采样)
 │   └── templates/                   # Web 页面模板
 ├── data/
 │   └── go2_animations/              # 用户上传的动画存储
@@ -305,6 +323,7 @@ A **Go2 Quadruped Robot Keyframe Animation System** built on top of [PyRoki](htt
 - ✅ Real-time playback preview (loop & speed control)
 - ✅ Ghost visualization (check motion continuity)
 - ✅ JSON export (easy post-processing)
+- ✅ **Automatic NPZ trajectory generation** (50Hz sampling for training/simulation)
 
 #### 🎛️ Intuitive GUI Panel
 - **Timeline Control**: Play/Pause/Scrub timeline
@@ -412,6 +431,7 @@ After starting, you'll get a public URL (e.g., `https://xxx.ngrok-free.app`) to 
 - Admin panel: `http://localhost:8081/admin`
 - Storage directory: `data/go2_animations/`
 - Organized by username
+- **Automatic NPZ generation**: Each uploaded JSON animation automatically generates a corresponding 50Hz NPZ trajectory file for training/simulation
 
 See [Deployment Guide](docs/DEPLOYMENT.md) for details.
 
@@ -504,5 +524,6 @@ MIT License
 - ✨ 新增动画上传功能
 - ✨ 新增管理后台
 - ✨ 新增内网穿透支持
+- ✨ **新增NPZ轨迹自动生成**：保存JSON动画时自动生成50Hz采样的NPZ轨迹文件
 - 🔧 基座控制模式改进：移动机身时足端保持固定
 

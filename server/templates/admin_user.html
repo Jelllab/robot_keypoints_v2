@@ -139,6 +139,7 @@
                         <th>上传时间</th>
                         <th>关键帧数</th>
                         <th>文件大小</th>
+                        <th>NPZ轨迹</th>
                         <th>操作</th>
                     </tr>
                 </thead>
@@ -153,10 +154,21 @@
                         <td><span class="badge">{{ anim.keyframe_count }} 帧</span></td>
                         <td>{{ "%.1f"|format(anim.size_kb) }} KB</td>
                         <td>
-                            <a href="/admin/download/{{ username }}/{{ anim.filename }}" class="btn btn-primary">⬇️ 下载</a>
+                            {% if anim.has_npz %}
+                                <span class="badge" style="background:#e3f2fd;color:#1976d2">✓ 已生成</span>
+                                <br><small style="color:#999">{{ "%.1f"|format(anim.npz_size_kb) }} KB</small>
+                            {% else %}
+                                <span style="color:#999">未生成</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/admin/download/{{ username }}/{{ anim.filename }}" class="btn btn-primary">📄 JSON</a>
+                            {% if anim.has_npz %}
+                                <a href="/admin/download_npz/{{ username }}/{{ anim.npz_filename }}" class="btn btn-primary">📊 NPZ</a>
+                            {% endif %}
                             <a href="/admin/delete/{{ username }}/{{ anim.filename }}" 
                                class="btn btn-danger"
-                               onclick="return confirm('确定要删除这个动画吗？')">🗑️ 删除</a>
+                               onclick="return confirm('确定要删除这个动画吗？这将同时删除对应的NPZ文件。')">🗑️ 删除</a>
                         </td>
                     </tr>
                     {% endfor %}

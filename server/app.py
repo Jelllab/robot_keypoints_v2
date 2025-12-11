@@ -25,7 +25,7 @@ from server.config import (
 from server.auth import check_access_password, check_admin_password
 from server.upload_handler import (
     save_animation, list_users, list_user_animations, 
-    get_animation, delete_animation, get_statistics
+    get_animation, delete_animation, get_statistics, get_npz_file
 )
 
 # Setup logging
@@ -211,7 +211,7 @@ def admin_user_animations(username):
 
 @app.route('/admin/download/<username>/<filename>')
 def admin_download(username, filename):
-    """Download animation file"""
+    """Download animation file (JSON or NPZ)"""
     if not session.get('is_admin'):
         return redirect(url_for('admin_login'))
     
@@ -225,6 +225,20 @@ def admin_download(username, filename):
         return send_file(filepath, as_attachment=True, download_name=filename)
     else:
         return "File not found", 404
+
+
+@app.route('/admin/download_npz/<username>/<filename>')
+def admin_download_npz(username, filename):
+    """Download NPZ trajectory file"""
+    if not session.get('is_admin'):
+        return redirect(url_for('admin_login'))
+    
+    npz_filepath = get_npz_file(username, filename)
+    
+    if npz_filepath and npz_filepath.exists():
+        return send_file(npz_filepath, as_attachment=True, download_name=npz_filepath.name)
+    else:
+        return "NPZ file not found", 404
 
 
 @app.route('/admin/delete/<username>/<filename>')

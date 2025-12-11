@@ -46,7 +46,7 @@
         
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -200,7 +200,11 @@
             </div>
             <div class="stat-card">
                 <div class="number">{{ stats.total_animations }}</div>
-                <div class="label">动画总数</div>
+                <div class="label">JSON动画</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">{{ stats.total_npz_files }}</div>
+                <div class="label">NPZ轨迹</div>
             </div>
             <div class="stat-card">
                 <div class="number">{{ "%.2f"|format(stats.total_size_mb) }} MB</div>
